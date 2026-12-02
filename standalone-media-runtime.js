@@ -3,6 +3,7 @@
   const page = location.pathname.split("/").pop();
   const groups = Object.freeze({
     "kafe_sandbeck.html": "kafe_sandbeck",
+    "kulturskole.html": "kulturskole",
     "bibliotek.html": "bibliotek"
   });
   const group = groups[page];
@@ -31,7 +32,7 @@
   function documentUrl(item) {
     if (!item || typeof item.url !== "string") return "";
     try {
-      const base = new URL("./assets/kafe_sandbeck/", document.baseURI);
+      const base = new URL("./assets/" + group + "/", document.baseURI);
       const url = new URL(item.url, document.baseURI);
       if (url.origin !== base.origin || !url.pathname.startsWith(base.pathname) ||
           !url.pathname.toLowerCase().endsWith(".pdf") || url.username || url.password) return "";
@@ -60,7 +61,7 @@
       if (!Array.isArray(data.items)) throw new Error("Invalid manifest");
       const pictures = [], documents = [], movies = [];
       for (const entry of data.items) {
-        if (group === "kafe_sandbeck" && entry?.kind === "document") {
+        if ((group === "kafe_sandbeck" || group === "kulturskole") && entry?.kind === "document") {
           const url = documentUrl(entry);
           if (url) documents.push({kind: "document", name: String(entry.name || ""),
             originalName: String(entry.originalName || ""), url});
@@ -187,7 +188,7 @@
       const item = items[index++];
       // Café uses a three-hour hard-page reload. Remember the item currently playing
       // so it can be replayed after the browser refreshes, including for PDFs/videos.
-      if (group === "kafe_sandbeck" && typeof window.KioskAutoReload.rememberIndex === "function") {
+      if ((group === "kafe_sandbeck" || group === "kulturskole") && typeof window.KioskAutoReload.rememberIndex === "function") {
         window.KioskAutoReload.rememberIndex(index - 1);
       }
       if (item.kind === "video") await showVideo(item);

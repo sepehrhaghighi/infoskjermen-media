@@ -12,7 +12,9 @@
       return null;
     }
     const url = new URL(item.url, document.baseURI);
-    const base = new URL("./assets/kafe_sandbeck/", document.baseURI);
+    const page = location.pathname.split("/").pop();
+    const group = page === "kulturskole.html" ? "kulturskole" : "kafe_sandbeck";
+    const base = new URL("./assets/" + group + "/", document.baseURI);
     if (url.origin !== base.origin || !url.pathname.startsWith(base.pathname) ||
         !url.pathname.toLowerCase().endsWith(".pdf")) return null;
 

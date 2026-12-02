@@ -1,0 +1,10 @@
+{
+  "name": "Kulturskole Signage",
+  "short_name": "Kulturskole",
+  "id": "./kulturskole.html",
+  "start_url": "./kulturskole.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000"
+}
